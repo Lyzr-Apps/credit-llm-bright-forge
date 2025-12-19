@@ -1,0 +1,96 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "69453f23d9c1eef9bdbd3d01",
+  "agent_purpose": "calculator",
+  "description": "Calculates detailed credit cost estimates including setup costs (agent creation, knowledge base, tools) and monthly operational costs (sessions, retrieval, tokens) with complete breakdown",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "setupCosts": {
+        "agentCreation": "number",
+        "knowledgeBase": "number",
+        "toolIntegration": "number",
+        "totalSetup": "number"
+      },
+      "monthlyOperations": {
+        "sessionFees": "number",
+        "retrievalCosts": "number",
+        "tokenCosts": "number",
+        "totalMonthly": "number"
+      },
+      "costByComponent": {
+        "component": "string",
+        "setup": "number",
+        "monthly": "number"
+      },
+      "breakdown_details": "string",
+      "totalSetup": "number",
+      "totalMonthly": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "setupCosts": {
+        "agentCreation": 0.1,
+        "knowledgeBase": 1.0,
+        "toolIntegration": 0.2,
+        "totalSetup": 1.3
+      },
+      "monthlyOperations": {
+        "sessionFees": 25.0,
+        "retrievalCosts": 1.0,
+        "tokenCosts": 5.0,
+        "totalMonthly": 31.0
+      },
+      "costByComponent": {
+        "component": "Agents, Knowledge Base, Tools, Sessions, Retrieval, Tokens",
+        "setup": 1.3,
+        "monthly": 31.0
+      },
+      "breakdown_details": "Setup: 2 agents ($0.10), 1 knowledge base ($1.00), 2 tools ($0.20), totaling $1.30. Monthly: 500 sessions ($25.00), 1,000 retrieval calls ($1.00), 1,000,000 tokens ($5.00), totaling $31.00.",
+      "totalSetup": 1.3,
+      "totalMonthly": 31.0
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-19T18:31:44Z"
+    }
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "setupCosts": {
+        "agentCreation": 0.1,
+        "knowledgeBase": 1.0,
+        "toolIntegration": 0.2,
+        "totalSetup": 1.3
+      },
+      "monthlyOperations": {
+        "sessionFees": 25.0,
+        "retrievalCosts": 1.0,
+        "tokenCosts": 5.0,
+        "totalMonthly": 31.0
+      },
+      "costByComponent": {
+        "component": "Agents, Knowledge Base, Tools, Sessions, Retrieval, Tokens",
+        "setup": 1.3,
+        "monthly": 31.0
+      },
+      "breakdown_details": "Setup: 2 agents ($0.10), 1 knowledge base ($1.00), 2 tools ($0.20), totaling $1.30. Monthly: 500 sessions ($25.00), 1,000 retrieval calls ($1.00), 1,000,000 tokens ($5.00), totaling $31.00.",
+      "totalSetup": 1.3,
+      "totalMonthly": 31.0
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2024-06-19T18:31:44Z"
+    }
+  },
+  "test_timestamp": "2025-12-19T12:05:08.394686",
+  "test_passed": true
+}

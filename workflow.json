@@ -1,0 +1,211 @@
+{
+  "application": "Lyzr Credit Calculator",
+  "description": "A comprehensive credit cost estimation system that analyzes problem statements, designs optimal agent architectures, and calculates detailed credit costs for Lyzr platform implementations",
+  "version": "1.0.0",
+  "created_date": "2025-12-19",
+  "workflow_structure": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Problem Statement",
+        "nodeCategory": "input",
+        "position": {"x": 50, "y": 250}
+      },
+      {
+        "id": "manager_node",
+        "type": "Agent",
+        "label": "Estimation Coordinator",
+        "nodeCategory": "agent",
+        "position": {"x": 250, "y": 250},
+        "agent_id": "69453f2b8c35493b7de6ec6a"
+      },
+      {
+        "id": "architect_node",
+        "type": "Agent",
+        "label": "Architecture Designer Agent",
+        "nodeCategory": "agent",
+        "position": {"x": 450, "y": 150},
+        "agent_id": "69453f1b8c35493b7de6ec69"
+      },
+      {
+        "id": "calculator_node",
+        "type": "Agent",
+        "label": "Cost Calculator Agent",
+        "nodeCategory": "agent",
+        "position": {"x": 450, "y": 350},
+        "agent_id": "69453f23d9c1eef9bdbd3d01"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Estimate Report",
+        "nodeCategory": "end",
+        "position": {"x": 650, "y": 250}
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "manager_node"
+      },
+      {
+        "source": "manager_node",
+        "target": "architect_node"
+      },
+      {
+        "source": "manager_node",
+        "target": "calculator_node"
+      },
+      {
+        "source": "architect_node",
+        "target": "calculator_node"
+      },
+      {
+        "source": "calculator_node",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "id": "69453f2b8c35493b7de6ec6a",
+      "name": "Estimation Coordinator",
+      "type": "Manager",
+      "description": "Coordinates architecture design and cost calculation workflow, combines agent architecture with cost breakdown into unified estimate report",
+      "role": "Workflow Orchestrator",
+      "goal": "Coordinate the architecture design and cost calculation workflow to produce comprehensive credit cost estimation reports",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "69453f1b8c35493b7de6ec69",
+          "name": "Architecture Designer Agent"
+        },
+        {
+          "id": "69453f23d9c1eef9bdbd3d01",
+          "name": "Cost Calculator Agent"
+        }
+      ],
+      "response_schema_file": "/app/project/response_schemas/estimation_coordinator_response.json"
+    },
+    {
+      "id": "69453f1b8c35493b7de6ec69",
+      "name": "Architecture Designer Agent",
+      "type": "Sub-Agent",
+      "description": "Analyzes problem statement to determine optimal agent configuration including agent count/types, knowledge base requirements, tool integrations, session estimates, and projected token usage patterns",
+      "role": "Solution Architect",
+      "goal": "Analyze problem statements and generate optimal agent architecture recommendations for Lyzr platform implementations",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "response_schema_file": "/app/project/response_schemas/architecture_designer_agent_response.json"
+    },
+    {
+      "id": "69453f23d9c1eef9bdbd3d01",
+      "name": "Cost Calculator Agent",
+      "type": "Sub-Agent",
+      "description": "Computes detailed credit estimates using Lyzr pricing: KB creation ($1), Agent creation ($0.05), Session ($0.05), Tools ($0.10), Retrieval costs, and token costs based on architecture specifications",
+      "role": "Cost Estimation Expert",
+      "goal": "Calculate detailed credit cost estimates for Lyzr platform implementations using accurate pricing models",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "response_schema_file": "/app/project/response_schemas/cost_calculator_agent_response.json"
+    }
+  ],
+  "pricing_model": {
+    "description": "Lyzr Platform Pricing Rates (Hardcoded)",
+    "rates": {
+      "agent_creation": {
+        "amount": 0.05,
+        "currency": "USD",
+        "unit": "per agent"
+      },
+      "knowledge_base_creation": {
+        "amount": 1.00,
+        "currency": "USD",
+        "unit": "one-time"
+      },
+      "tool_integration": {
+        "amount": 0.10,
+        "currency": "USD",
+        "unit": "per tool"
+      },
+      "session_fee": {
+        "amount": 0.05,
+        "currency": "USD",
+        "unit": "per session"
+      },
+      "knowledge_retrieval": {
+        "amount": 0.001,
+        "currency": "USD",
+        "unit": "per retrieval call"
+      },
+      "token_cost": {
+        "amount": 0.000005,
+        "currency": "USD",
+        "unit": "per token (input + output)"
+      }
+    }
+  },
+  "data_flow": {
+    "step_1": "User provides problem statement",
+    "step_2": "Estimation Coordinator receives problem statement",
+    "step_3": "Coordinator delegates to Architecture Designer Agent for architecture analysis",
+    "step_4": "Coordinator sends architecture output to Cost Calculator Agent",
+    "step_5": "Cost Calculator Agent computes detailed cost estimates",
+    "step_6": "Coordinator combines both outputs into comprehensive estimate report",
+    "step_7": "Final report includes: architecture design, cost breakdown, total summary, and recommendations"
+  },
+  "output_structure": {
+    "status": "success",
+    "result": {
+      "architecture": {
+        "agentConfig": {
+          "totalAgents": "number",
+          "types": ["string"],
+          "managerRequired": "boolean",
+          "description": "string"
+        },
+        "knowledgeBase": {
+          "required": "boolean",
+          "estimatedDocuments": "number"
+        },
+        "tools": ["string"],
+        "estimatedSessions": "number",
+        "avgTokensPerSession": "number",
+        "architecture_description": "string"
+      },
+      "costBreakdown": {
+        "setupCosts": {
+          "agentCreation": "number",
+          "knowledgeBase": "number",
+          "toolIntegration": "number",
+          "totalSetup": "number"
+        },
+        "monthlyOperations": {
+          "sessionFees": "number",
+          "retrievalCosts": "number",
+          "tokenCosts": "number",
+          "totalMonthly": "number"
+        },
+        "breakdown_details": "string"
+      },
+      "totalSummary": {
+        "totalSetupCost": "number",
+        "totalMonthlyCost": "number",
+        "firstYearCost": "number",
+        "recommendations": ["string"]
+      }
+    },
+    "metadata": {
+      "agent_name": "Estimation Coordinator",
+      "timestamp": "ISO 8601"
+    }
+  }
+}

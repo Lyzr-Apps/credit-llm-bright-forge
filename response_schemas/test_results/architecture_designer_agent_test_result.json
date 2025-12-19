@@ -1,0 +1,39 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "69453f1b8c35493b7de6ec69",
+  "test_message": "customer support chatbot that answers from company documentation and creates tickets in Zendesk",
+  "expected_purpose": "analyzer",
+  "timestamp": "2025-12-19T12:05:04.757223",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "agentConfig": {
+        "totalAgents": 1,
+        "types": [
+          "single agent"
+        ],
+        "managerRequired": false,
+        "description": "A single agent capable of answering customer queries from the company's documentation and creating tickets in Zendesk as needed."
+      },
+      "knowledgeBase": {
+        "required": true,
+        "estimatedDocuments": 200
+      },
+      "tools": [
+        "Zendesk Integration",
+        "Document Search/Retrieval",
+        "Conversation Logging"
+      ],
+      "estimatedSessions": 3000,
+      "avgTokensPerSession": 650,
+      "architecture_description": "A customer-facing chatbot agent leveraging the company documentation as its knowledge base. The agent integrates with Zendesk for ticket creation and tracks conversation logs for quality and analysis."
+    },
+    "metadata": {
+      "agent_name": "Architecture Designer Agent",
+      "timestamp": "2024-06-19T10:58:10Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"agentConfig\": {\n      \"totalAgents\": 1,\n      \"types\": [\"single agent\"],\n      \"managerRequired\": false,\n      \"description\": \"A single agent capable of answering customer queries from the company's documentation and creating tickets in Zendesk as needed.\"\n    },\n    \"knowledgeBase\": {\n      \"required\": true,\n      \"estimatedDocuments\": 200\n    },\n    \"tools\": [\"Zendesk Integration\", \"Document Search/Retrieval\", \"Conversation Logging\"],\n    \"estimatedSessions\": 3000,\n    \"avgTokensPerSession\": 650,\n    \"architecture_description\": \"A customer-facing chatbot agent leveraging the company documentation as its knowledge base. The agent integrates with Zendesk for ticket creation and tracks conversation logs for quality and analysis.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Architecture Designer Agent\",\n    \"timestamp\": \"2024-06-19T10:58:10Z\"\n  }\n}"
+}
